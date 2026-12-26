@@ -1,16 +1,12 @@
-from django.urls import path
-from .views import InternshipRequestListCreateView, InternshipRequestDetailView
+from rest_framework.routers import DefaultRouter
+from .views import InternshipRequestViewSet
 
 
-urlpatterns = [
-    path(
-        'api/v1/internships/',
-        InternshipRequestListCreateView.as_view(),
-        name='internship-list-create'
-    ),
-    path(
-        'api/v1/internships/<int:pk>/',
-        InternshipRequestDetailView.as_view(),
-        name='internship-detail'
-    ),
-]
+router = DefaultRouter()
+router.register(
+    r'internships',
+    InternshipRequestViewSet,
+    basename='internship'
+)
+
+urlpatterns = router.urls
